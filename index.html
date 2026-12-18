@@ -717,6 +717,107 @@ footer{border-top:1px solid var(--line);padding:35px 0}
 </section>
 
 <section class="section" id="store">
+  <section class="section" id="strikers">
+ <div class="container">
+
+  <div class="section-top">
+   <div>
+    <div class="kicker">NPX-YT EXCLUSIVE</div>
+    <h2 class="section-title">PREMIUM GAME SHOP</h2>
+    <p class="section-desc">Explore the Carrom Pool universe.</p>
+   </div>
+  </div>
+
+  <div class="shop-toolbar">
+   <div class="shop-tabs">
+    <button class="shop-tab active" onclick="filterShop('all',this)">ALL</button>
+    <button class="shop-tab" onclick="filterShop('striker',this)">STRIKERS</button>
+    <button class="shop-tab" onclick="filterShop('puck',this)">PUCKS</button>
+    <button class="shop-tab" onclick="filterShop('cue',this)">CUES</button>
+    <button class="shop-tab" onclick="filterShop('currency',this)">COINS</button>
+   </div>
+
+   <input class="shop-search" id="shopSearch"
+    type="search" placeholder="Search collection..."
+    oninput="searchShop()">
+  </div>
+
+  <div class="shop-grid" id="shopGrid">
+
+   <div class="shop-card" data-category="striker">
+    <div class="shop-art">🎯</div>
+    <span class="shop-tag">STRIKER COLLECTION</span>
+    <h3>GRIMSHOT</h3>
+    <p>Dark themed striker showcase.</p>
+    <button class="shop-details"
+     onclick="showDetails('GRIMSHOT','Fan-made showcase. Official item details are not verified.')">
+     VIEW DETAILS ↗
+    </button>
+   </div>
+
+   <div class="shop-card" data-category="striker">
+    <div class="shop-art">🔮</div>
+    <span class="shop-tag">STRIKER COLLECTION</span>
+    <h3>ASTRO</h3>
+    <p>Cosmic themed striker showcase.</p>
+    <button class="shop-details"
+     onclick="showDetails('ASTRO','Fan-made showcase. Official item details are not verified.')">
+     VIEW DETAILS ↗
+    </button>
+   </div>
+
+   <div class="shop-card" data-category="striker">
+    <div class="shop-art">🌌</div>
+    <span class="shop-tag">STRIKER COLLECTION</span>
+    <h3>CYBER NOVA</h3>
+    <p>Futuristic striker showcase.</p>
+    <button class="shop-details"
+     onclick="showDetails('CYBER NOVA','Fan-made showcase. Official item details are not verified.')">
+     VIEW DETAILS ↗
+    </button>
+   </div>
+
+   <div class="shop-card" data-category="puck">
+    <div class="shop-art">⚫</div>
+    <span class="shop-tag">PUCK COLLECTION</span>
+    <h3>PUCK VAULT</h3>
+    <p>Explore the puck collection.</p>
+    <button class="shop-details"
+     onclick="showDetails('PUCK VAULT','Fan-made collection showcase.')">
+     VIEW DETAILS ↗
+    </button>
+   </div>
+
+   <div class="shop-card" data-category="cue">
+    <div class="shop-art">✨</div>
+    <span class="shop-tag">CUE COLLECTION</span>
+    <h3>CUE UNIVERSE</h3>
+    <p>Discover cue designs and styles.</p>
+    <button class="shop-details"
+     onclick="showDetails('CUE UNIVERSE','Fan-made collection showcase.')">
+     VIEW DETAILS ↗
+    </button>
+   </div>
+
+   <div class="shop-card" data-category="currency">
+    <div class="shop-art">🪙</div>
+    <span class="shop-tag">COIN COLLECTION</span>
+    <h3>COIN VAULT</h3>
+    <p>Explore the in-game currency showcase.</p>
+    <button class="shop-details"
+     onclick="showDetails('COIN VAULT','Informational showcase only. No purchases or delivery.')">
+     VIEW DETAILS ↗
+    </button>
+   </div>
+
+  </div>
+
+  <div class="shop-empty" id="shopEmpty">
+   No collection found.
+  </div>
+
+ </div>
+  </section>
  <div class="container">
   <div class="section-top">
    <div>
@@ -930,6 +1031,56 @@ function calculate(){
   'Additional coins needed: '+Math.abs(difference).toLocaleString('en-IN')}</p>
  `;
 }
+/* NPX-YT SHOP FILTER & SEARCH */
+
+let activeShopCategory = "all";
+
+function filterShop(category, button) {
+  activeShopCategory = category;
+
+  document.querySelectorAll(".shop-tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  searchShop();
+}
+
+function searchShop() {
+  const searchInput = document.getElementById("shopSearch");
+  const shopGrid = document.getElementById("shopGrid");
+  const emptyMessage = document.getElementById("shopEmpty");
+
+  if (!searchInput || !shopGrid) return;
+
+  const searchText = searchInput.value.toLowerCase();
+  const cards = shopGrid.querySelectorAll(".shop-card");
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const text = card.innerText.toLowerCase();
+
+    const categoryMatch =
+      activeShopCategory === "all" ||
+      category === activeShopCategory;
+
+    const searchMatch = text.includes(searchText);
+
+    if (categoryMatch && searchMatch) {
+      card.style.display = "";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  if (emptyMessage) {
+    emptyMessage.style.display =
+      visibleCount === 0 ? "block" : "none";
+  }
+  }
 </script>
 </body>
 </html>
